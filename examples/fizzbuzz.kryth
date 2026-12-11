@@ -1,5 +1,5 @@
 // Example: illustrative, not normative.
-import std.io::{println}
+import std::io::{println}
 
 fn classify(n: Int) -> String {
     if n % 15 == 0 {
