@@ -1,5 +1,5 @@
 // Example: illustrative, not normative.
-import std.io::{println}
+import std::io::{println}
 
 struct Player {
     name: String,

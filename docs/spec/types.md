@@ -23,6 +23,21 @@ use `IntPtr`/`UIntPtr` when the width must follow the pointer, and a fixed width
 when it must not. This is the single most important portability decision in the
 type system and it is deliberate.
 
+## Integer width families (planned, not settled)
+
+`Int8` to `Int64` and `UInt8` to `UInt64` are the canonical spellings. A future
+alias family, `Int<N>` and `UInt<N>`, is planned once the language has
+compile-time integer generics; it is recorded in the roadmap and is **not** part
+of the language yet.
+
+When it arrives it must be a pure alias: `Int<32>` and `Int32` name the same
+type, with the same layout, the same overflow behaviour and the same ABI. An
+alias family that acquired its own semantics would be a second integer system,
+which is exactly what decision 0003 avoids.
+
+`IntPtr` and `UIntPtr` are unrelated to the family: they follow the pointer
+width, and are the only types that do.
+
 ## Composite types
 
 Language-level: `Option<T>`, `Result<T, E>`, tuples `(A, B)`, arrays

@@ -42,10 +42,14 @@ app/
 
 ## Imports
 
+`::` is the only separator in the language: it joins module segments, selects an
+associated item, and introduces an import list. There is no dotted form — an
+earlier draft of the examples used `std.io`, which the grammar never allowed.
+
 ```kryth
-import std.io::{println, read_line}
-import std.collections::Vector
-import app.math as math
+import std::io::{println, read_line}
+import std::collections::Vector
+import app::math as math
 ```
 
 - Imports are explicit. The prelude contains only primitive types, `Option`,

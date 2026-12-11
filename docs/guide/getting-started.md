@@ -38,7 +38,7 @@ hello/
 ```
 
 ```kryth
-import std.io::{println}
+import std::io::{println}
 
 fn main() {
     println("hello")
