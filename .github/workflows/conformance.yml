@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out Kryth
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: kryth
       - name: Check out Nexil
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: indpriyanshuraj/Nexil
           ref: ${{ inputs.nexil_ref }}
