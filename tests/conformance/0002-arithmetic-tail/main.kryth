@@ -1,5 +1,5 @@
 // Spec: grammar.md, tail expression. The last expression is the return value.
-import std.io::{println}
+import std::io::{println}
 
 fn add(a: Int, b: Int) -> Int {
     a + b

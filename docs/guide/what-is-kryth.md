@@ -11,7 +11,7 @@ about what does not exist yet.
 ## The shape of it
 
 ```kryth
-import std.io::{println}
+import std::io::{println}
 
 struct Account {
     owner: String,

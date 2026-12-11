@@ -30,7 +30,7 @@ runtime, package manager and editor tooling live in a separate repository,
 ## A taste
 
 ```kryth
-import std.io::{println}
+import std::io::{println}
 
 struct Player {
     name: String,

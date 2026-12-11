@@ -10,6 +10,22 @@ While the project is pre-1.0, the minor version may break compatibility.
 
 ### Added
 
+- Roadmap: `Int<N>` and `UInt<N>` as a planned alias family over the fixed
+  widths, and four named standard-library modules (`std.string`, `std.format`,
+  `std.regex`, `std.random`) with the constraints each must meet.
+- A standing-constraints section: small prelude, no `Char`/`String` duplication,
+  Unicode correctness including Indian scripts and emoji, backend agreement,
+  Android and Termux support, no silent platform differences, and error and
+  allocation behaviour as part of every API.
+- `AGENT.md` documents how a pull request is merged: green CI, every review
+  comment answered, threads resolved, and CI re-run on the final commit.
+
+### Changed
+
+- `AGENT.md` presents the commit trailer block as an example of this
+  repository's identity rather than a rule, so a fork substitutes its own.
+- `stdlib/README.md` states the prelude policy and where text operations live.
+
 - Nothing yet.
 
 ## [0.1.0] - 2026-12-11

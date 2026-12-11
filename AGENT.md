@@ -92,7 +92,11 @@ chore: bump vitepress
 fix(lexer): handle CRLF at end of file
 ```
 
-Every commit carries this trailer block:
+Every commit carries a trailer block. **The block below is an example of the
+identity this repository uses today; it is not a rule for your fork.** If you
+fork this project or contribute from another account, sign off with your own name
+and your own GitHub noreply address. The shape of the block is what matters, not
+these particular lines:
 
 ```text
 Co-authored-by: Priyanshu Raj <243560345+indpriyanshuraj@users.noreply.github.com>
@@ -100,14 +104,41 @@ Co-authored-by: sarvam-agents[bot] <330910099+sarvam-agents[bot]@users.noreply.g
 Signed-off-by: Priyanshu Raj (bot) <351790193+indpriyanshuraj-bot@users.noreply.github.com>
 ```
 
-`Signed-off-by` is mandatory. `Co-authored-by` credits every author, including
-agents. `Reviewed-by` is optional and only when a named reviewer actually
-reviewed the change.
-
-**Never use a personal email address in a commit, a file, a log or an issue.**
-Use the GitHub noreply addresses above.
+- `Signed-off-by` is mandatory and must be yours. It is the Developer
+  Certificate of Origin: you are certifying that you have the right to submit
+  the work under the project licence.
+- `Co-authored-by` credits everyone who wrote the change, including automated
+  agents. One line per co-author.
+- `Reviewed-by` is optional, and only when a named reviewer actually reviewed the
+  change.
+- **Never use a personal email address**, in a commit, a file, a log or an issue.
+  Use the `@users.noreply.github.com` address of the account that made the
+  commit; a personal address cannot be removed from public history once pushed.
 
 Full detail: [`docs/contributing/commits.md`](docs/contributing/commits.md).
+
+## Before merging a pull request
+
+A pull request is merged by someone who has read everything attached to it.
+Automated reviewers comment too, and their comments are not decoration.
+
+1. **Every CI job is green.** A red job is never merged "because the failure is
+   unrelated". Either fix it, or say in the pull request why the check itself is
+   wrong, and fix the check in the same change.
+2. **Read every review comment**, human or automated (Codex, Copilot and
+   friends). The automated ones are frequently right about edge cases.
+3. **Answer each one**, and say which of the three you did:
+   - fixed it, in a new commit on the same branch;
+   - fixed it differently, with the reason the alternative is better;
+   - declined it, with something a reader can check: a decision record, a
+     specification line, or a measurement.
+4. **Resolve the thread** once it is addressed. An unresolved comment is an
+   unaddressed comment.
+5. **Re-run CI after the last commit.** The merge happens on a green run of the
+   final commit, not of an earlier one.
+
+A suggestion that turns out to be wrong still gets an answer: the next reader
+will have the same question.
 
 ## Signed commits
 
