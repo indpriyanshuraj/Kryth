@@ -1,0 +1,6 @@
+// Spec: modules.md, entry point. Prints and exits with 0.
+import std.io::{println}
+
+fn main() {
+    println("hello")
+}

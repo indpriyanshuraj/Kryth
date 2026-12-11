@@ -1,0 +1,41 @@
+name: Conformance
+
+# Runs the suite against a Nexil binary. Manual dispatch only until a compiler
+# release exists: there is nothing to download yet.
+on:
+  workflow_dispatch:
+    inputs:
+      nexil_ref:
+        description: Nexil git ref to build
+        required: false
+        default: develop
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    name: Run suite against Nexil
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Kryth
+        uses: actions/checkout@v4
+        with:
+          path: kryth
+      - name: Check out Nexil
+        uses: actions/checkout@v4
+        with:
+          repository: indpriyanshuraj/Nexil
+          ref: ${{ inputs.nexil_ref }}
+          path: nexil
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Nexil
+        run: cargo build --release
+        working-directory: nexil
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run conformance suite
+        run: python tools/conformance.py --run "$GITHUB_WORKSPACE/nexil/target/release/nexil"
+        working-directory: kryth
