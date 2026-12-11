@@ -33,7 +33,7 @@ jobs:
       - name: Build Nexil
         run: cargo build --release
         working-directory: nexil
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Run conformance suite
