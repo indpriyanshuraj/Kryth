@@ -42,7 +42,8 @@ visibility     = "pub" [ "(" "pkg" ")" ] ;
 attribute      = "@" ident [ "(" attr_args ")" ] NEWLINE ;
 
 function       = "fn" ident [ generics ] "(" [ params ] ")" [ "->" type ] block ;
-params         = param { "," param } [ "," ] ;
+params         = [ receiver [ "," ] ] param { "," param } [ "," ] ;
+receiver       = [ "&" [ "mut" ] ] "self" ;
 param          = [ "&" [ "mut" ] ] ident ":" type [ "=" expr ] ;
 
 struct_def     = "struct" ident [ generics ] "{" { field "," } "}" ;
@@ -85,6 +86,23 @@ pattern        = "_" | literal | ident | path [ "(" [ pattern { "," pattern } ] 
                | range_pat ;
 range_pat      = literal ( ".." | "..=" ) literal ;
 ```
+
+## Method receivers
+
+A method's first parameter may be a receiver — `self`, `&self` or `&mut self` —
+written without a type. Its type is the `impl` target, so writing it out is
+redundant and not allowed:
+
+```kryth
+impl Player {
+    fn take_damage(&mut self, amount: Int) {
+        self.health = self.health - amount
+    }
+}
+```
+
+Every other parameter is annotated. A function that is not inside an `impl`
+block has no receiver.
 
 ## Statements and semicolons
 

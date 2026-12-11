@@ -22,6 +22,8 @@ While the project is pre-1.0, the minor version may break compatibility.
 
 ### Changed
 
+- The grammar allows a method receiver: `self`, `&self` or `&mut self`, written
+  without a type because the `impl` target supplies it.
 - `AGENT.md` presents the commit trailer block as an example of this
   repository's identity rather than a rule, so a fork substitutes its own.
 - `stdlib/README.md` states the prelude policy and where text operations live.
