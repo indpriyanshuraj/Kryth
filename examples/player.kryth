@@ -1,0 +1,23 @@
+// Example: illustrative, not normative.
+import std.io::{println}
+
+struct Player {
+    name: String,
+    health: Int,
+}
+
+impl Player {
+    fn new(name: String) -> Player {
+        Player { name: name, health: 100 }
+    }
+
+    fn take_damage(&mut self, amount: Int) {
+        self.health = self.health - amount
+    }
+}
+
+fn main() {
+    var player = Player::new("Ada")
+    player.take_damage(30)
+    println(player.health)
+}

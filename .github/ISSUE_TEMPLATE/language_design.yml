@@ -1,0 +1,47 @@
+name: Language design question
+description: Propose or question a rule in the Kryth specification.
+title: "feat: "
+labels: ["design", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Design questions are welcome, but they are decisions, not bug reports.
+        Read `docs/decisions/` first: the question may already be settled, with
+        the trade-off written down.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What is unspecified, ambiguous or wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options and trade-offs
+      description: At least two options, and what each costs. A design issue with one option is a request, not a decision.
+    validations:
+      required: true
+  - type: input
+    id: spec-ref
+    attributes:
+      label: Relevant specification page or decision record
+      placeholder: docs/spec/grammar.md, decision 0002
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact if changed later
+      options:
+        - Low - syntax detail, cheap to change
+        - Medium - affects the standard library or tooling
+        - High - affects the memory model, error model or ABI
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read docs/decisions/ and this is not already settled.
+          required: true

@@ -1,0 +1,6 @@
+// Example: illustrative, not normative.
+import std.io::{println}
+
+fn main() {
+    println("hello from Kryth")
+}
